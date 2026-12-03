@@ -1,0 +1,38 @@
+{
+  "contrat": 1,
+  "stockage": "natif",
+  "categorie": { "fr": "Système", "en": "System" },
+  "glyphe": "󰍛",
+  "teinte": "blue",
+  "resume": {
+    "fr": "Qui occupe ta machine, en lignes dont la somme fait le total : applis et leurs clones, sessions Claude Code avec leurs serveurs MCP, mémoire sans processus (/tmp, zram, noyau). Graphiques processeur, réseau, disque et GPU, un journal d'événements et une fiche machine à copier pour les forums.",
+    "en": "Who is using your machine, in rows that add up to the total: apps and their clones, Claude Code sessions with their MCP servers, memory owned by no process (/tmp, zram, kernel). CPU, network, disk and GPU charts, an events log, and a machine card to copy for forums."
+  },
+  "requiert": ["python3"],
+  "reglages": [
+    { "groupe": { "fr": "Barre", "en": "Bar" } },
+    { "id": "barStats", "type": "multichoix", "defaut": ["cpu", "ram", "disk"],
+      "libelle": { "fr": "Mesures dans la barre", "en": "Readings in the bar" },
+      "options": [
+        { "valeur": "cpu", "libelle": { "fr": "Processeur", "en": "CPU" } },
+        { "valeur": "temp", "libelle": { "fr": "Température", "en": "Temperature" } },
+        { "valeur": "ram", "libelle": { "fr": "Mémoire", "en": "Memory" } },
+        { "valeur": "swap", "libelle": { "fr": "Swap", "en": "Swap" } },
+        { "valeur": "disk", "libelle": { "fr": "Disque", "en": "Disk" } },
+        { "valeur": "gpu", "libelle": { "fr": "GPU", "en": "GPU" } },
+        { "valeur": "vram", "libelle": { "fr": "Mémoire vidéo", "en": "VRAM" } } ] },
+    { "groupe": { "fr": "Alertes", "en": "Alerts" } },
+    { "id": "alertThreshold", "type": "plage", "min": 50, "max": 99, "pas": 1, "unite": "%", "defaut": 85,
+      "libelle": { "fr": "Alerte mémoire à partir de", "en": "Memory alert from" },
+      "aide": { "fr": "Une notification nomme les plus gros consommateurs.", "en": "A notification names the biggest consumers." } },
+    { "groupe": { "fr": "Langue", "en": "Language" } },
+    { "id": "language", "type": "choix", "defaut": "auto",
+      "libelle": { "fr": "Langue d'Ardoise", "en": "Ardoise language" },
+      "options": [ { "valeur": "auto", "libelle": { "fr": "Comme le système", "en": "Like the system" } },
+                   { "valeur": "fr", "libelle": "Français" }, { "valeur": "en", "libelle": "English" } ] },
+    { "groupe": { "fr": "Intégrations facultatives", "en": "Optional integrations" } },
+    { "id": "herdrSpace", "type": "texte", "defaut": "Ardoise", "facultatif": true,
+      "libelle": { "fr": "Espace Herdr pour l'analyse", "en": "Herdr space for the analysis" },
+      "aide": { "fr": "Où « Analyser avec Claude » ouvre sa conversation. Ignoré sans Herdr.", "en": "Where “Analyze with Claude” opens its conversation. Ignored without Herdr." } }
+  ]
+}
