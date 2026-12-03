@@ -811,7 +811,7 @@ PanelWindow {
               visible: !grp.isSep
               width: parent.width; height: win.rowH
               readonly property bool hot: rowHover.hovered || (!!win.hub && win.hub.armed !== "" && win.hub.armed.indexOf(grp.g.id) >= 0)
-              color: hot ? Qt.rgba(win.fg.r, win.fg.g, win.fg.b, 0.06) : grp.isPersonne ? Qt.rgba(0.88, 0.69, 0.41, 0.035) : "transparent"
+              color: hot ? Qt.rgba(win.fg.r, win.fg.g, win.fg.b, 0.06) : grp.isPersonne && win.hub ? Qt.rgba(win.hub.cFiles.r, win.hub.cFiles.g, win.hub.cFiles.b, 0.035) : "transparent"
               radius: 4
               HoverHandler { id: rowHover }
               MouseArea {
@@ -883,7 +883,7 @@ PanelWindow {
               RqText {
                 x: win.cx("idle", parent) + 8; width: win.cw("idle", parent) - 8
                 text: grp.isPersonne || grp.g.kind === "petits" ? "" : win.hub.dur(grp.g.idle)
-                color: grp.g.idle < 60 ? "#29D398" : grp.g.idle > 3600 ? win.hub.cFiles : win.dim
+                color: grp.g.idle < 60 && win.hub ? win.hub.cOk : grp.g.idle > 3600 ? win.hub.cFiles : win.dim
               }
               RqText {
                 x: win.cx("poids", parent); width: win.cw("poids", parent); horizontalAlignment: Text.AlignRight

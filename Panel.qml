@@ -75,7 +75,7 @@ Panel {
     if (pct >= threshold - 15) return { level: "warn", text: t("bien remplie · ", "fairly full · ") + free, detail: lastTxt }
     return { level: "ok", text: t("tranquille · ", "calm · ") + free, detail: t("rien d'anormal · ", "nothing unusual · ") + lastTxt }
   }
-  readonly property color verdictColor: verdict.level === "crit" ? warn : verdict.level === "warn" ? cFiles : "#29D398"
+  readonly property color verdictColor: verdict.level === "crit" ? warn : verdict.level === "warn" ? cFiles : cOk
 
   // ── la suggestion de la boîte ⁷ ──
   readonly property string suggestion: {
@@ -225,12 +225,14 @@ Panel {
   readonly property color warn: Commons.Color.urgent
   readonly property color dim: Qt.rgba(fg.r, fg.g, fg.b, 0.68)
   readonly property color faint: Qt.rgba(fg.r, fg.g, fg.b, 0.18)
-  readonly property color cSessions: "#7aa2f7"
-  readonly property color cApps: "#8fbf7f"
-  readonly property color cFiles: "#e0af68"
-  readonly property color cKernel: "#9a9aa8"
-  readonly property color cNet: "#bb9af7"
-  readonly property color cGpu: "#f7768e"
+  Teintes { id: tn }
+  readonly property color cSessions: tn.blue
+  readonly property color cApps: tn.green
+  readonly property color cFiles: tn.yellow
+  readonly property color cKernel: tn.muted
+  readonly property color cNet: tn.magenta
+  readonly property color cGpu: tn.red
+  readonly property color cOk: tn.green
   readonly property int fs: Style.font.bodySmall
   readonly property int rowH: Math.round(fs * 1.75)
 
