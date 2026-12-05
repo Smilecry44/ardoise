@@ -101,6 +101,10 @@ omarchy-shell io.github.smilecry44.ardoise vue 1h          # 5min | 1h | 24h
 omarchy-shell io.github.smilecry44.ardoise journal         # the events window
 ```
 
+## With Héraut (optional)
+
+If [Héraut](https://github.com/Smilecry44/heraut) is installed and holds Do Not Disturb, the critical RAM alert still gets through: Ardoise asks `omarchy-shell io.github.smilecry44.heraut passage 4`, sends the alert, and the quiet comes back a few seconds later. Leak warnings stay silent and show up in Héraut's summary. Turn it off with `"ardoise>heraut": false` under `liens` in `~/.config/sesame/general.json`.
+
 ## What it touches
 
 Ardoise reads `/proc`, `/sys`, `~/.claude/sessions` and `/tmp/claude-<uid>`. It writes a 48-hour history to `~/.local/state/ardoise/` and a description cache to `~/.cache/ardoise/`. It only stops or deletes something when you click an action, and closing a Claude session keeps it resumable with `claude --resume`.
